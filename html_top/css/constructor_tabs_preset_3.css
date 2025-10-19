@@ -1,0 +1,273 @@
+/* === Vertical Tabs — PRESET 3 (Dark / Neon)
+   Targets: .bb-tabs.tabs-preset-3  +  .bb-tab-panes.panes-preset-3
+   Алиасы:  .tabs.tabs-preset-3     +  .tabcontent.panes-preset-3
+   ------------------------------------------------------------------ */
+
+/* ── ЛЕВАЯ КОЛОНКА: СПИСОК ВКЛАДОК ─────────────────────────── */
+.bb-tabs.tabs-preset-3,
+.tabs.tabs-preset-3 {
+  /* Геометрия */
+  --p3-w: 248px;              /* ширина колонки (200–300px) */
+  --p3-radius: 14px;          /* скругление контейнера */
+  --p3-pill-radius: 12px;     /* скругление «пилюль» вкладок */
+  --p3-pad-x: 14px;           /* горизонтальный паддинг вкладки */
+  --p3-pad-y: 10px;           /* вертикальный паддинг вкладки */
+  --p3-gap:   10px;           /* расстояние между вкладками */
+
+  /* Цвета */
+  --p3-text:   #e6edf3;       /* основной текст вкладок на тёмном фоне */
+  --p3-muted:  #94a3b8;       /* вторичный текст (если нужен) */
+  --p3-bg:     linear-gradient(180deg,#0b1020 0%,#0f1226 100%); /* фон колонки */
+  --p3-border: rgba(148,163,184,.18);  /* деликатные границы */
+  --p3-hover:  rgba(59,130,246,.12);   /* фон «пилюли» при hover */
+  --p3-active: rgba(59,130,246,.18);   /* фон активной «пилюли» */
+
+  /* Акцент: неоновая полоса (градиент) и свечение */
+  --p3-accent-start: #22d3ee; /* cyan-400 */
+  --p3-accent-end:   #7c3aed; /* violet-600 */
+  --p3-glow:  0 0 14px rgba(124,58,237,.35);
+
+  /* Стекло/блюр (легко убирается) */
+  --p3-glass: rgba(255,255,255,.04);
+  --p3-blur:  8px;
+
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: var(--p3-w);
+  color: var(--p3-text);
+  box-sizing: border-box;
+
+  background: var(--p3-bg);
+  border-right: 1px solid var(--p3-border);
+  border-top-left-radius: var(--p3-radius);
+  border-bottom-left-radius: var(--p3-radius);
+  padding: 12px 10px;
+
+  /* лёгкий “стеклянный” слой поверх фона */
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+  -webkit-backdrop-filter: blur(var(--p3-blur));
+  backdrop-filter: blur(var(--p3-blur));
+}
+
+/* Элементы вкладок (поддержка разных разметок) */
+.bb-tabs.tabs-preset-3 .tab,
+.bb-tabs.tabs-preset-3 [role="tab"],
+.bb-tabs.tabs-preset-3 .tabs__item,
+.bb-tabs.tabs-preset-3 a,
+.bb-tabs.tabs-preset-3 button,
+.tabs.tabs-preset-3 .tab,
+.tabs.tabs-preset-3 [role="tab"],
+.tabs.tabs-preset-3 .tabs__item,
+.tabs.tabs-preset-3 a,
+.tabs.tabs-preset-3 button {
+  display: block;
+  width: 100%;
+  margin: 0 2px var(--p3-gap);
+  padding: var(--p3-pad-y) var(--p3-pad-x);
+  color: inherit;
+  text-decoration: none;          /* без подчёркивания у заголовков вкладок */
+  cursor: pointer;
+
+  background: var(--p3-glass);
+  -webkit-backdrop-filter: blur(calc(var(--p3-blur) * .75));
+  backdrop-filter: blur(calc(var(--p3-blur) * .75));
+
+  border: 1px solid var(--p3-border);
+  border-left-width: 4px;         /* место под акцент */
+  border-radius: var(--p3-pill-radius);
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  transition:
+    background .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    box-shadow .18s ease,
+    transform .12s ease;
+}
+.bb-tabs.tabs-preset-3 .tab:hover,
+.bb-tabs.tabs-preset-3 [role="tab"]:hover,
+.bb-tabs.tabs-preset-3 .tabs__item:hover,
+.bb-tabs.tabs-preset-3 a:hover,
+.bb-tabs.tabs-preset-3 button:hover,
+.tabs.tabs-preset-3 .tab:hover,
+.tabs.tabs-preset-3 [role="tab"]:hover,
+.tabs.tabs-preset-3 .tabs__item:hover,
+.tabs.tabs-preset-3 a:hover,
+.tabs.tabs-preset-3 button:hover {
+  background: var(--p3-hover);
+  transform: translateY(-1px);
+}
+
+/* Активная / выбранная + неоновая полоса слева */
+.bb-tabs.tabs-preset-3 .tab.active,
+.bb-tabs.tabs-preset-3 .tab.is-active,
+.bb-tabs.tabs-preset-3 [role="tab"][aria-selected="true"],
+.bb-tabs.tabs-preset-3 .tabs__item.active,
+.bb-tabs.tabs-preset-3 a.active,
+.bb-tabs.tabs-preset-3 button.active,
+.tabs.tabs-preset-3 .tab.active,
+.tabs.tabs-preset-3 .tab.is-active,
+.tabs.tabs-preset-3 [role="tab"][aria-selected="true"],
+.tabs.tabs-preset-3 .tabs__item.active,
+.tabs.tabs-preset-3 a.active,
+.tabs.tabs-preset-3 button.active {
+  background: var(--p3-active);
+  color: #fafcff;
+  font-weight: 600;
+  border-color: var(--p3-border);
+  border-left: 0; /* рисуем свою полосу через ::before */
+  position: relative;
+  box-shadow: var(--p3-glow);
+}
+.bb-tabs.tabs-preset-3 .tab.active::before,
+.bb-tabs.tabs-preset-3 .tab.is-active::before,
+.bb-tabs.tabs-preset-3 [role="tab"][aria-selected="true"]::before,
+.bb-tabs.tabs-preset-3 .tabs__item.active::before,
+.bb-tabs.tabs-preset-3 a.active::before,
+.bb-tabs.tabs-preset-3 button.active::before,
+.tabs.tabs-preset-3 .tab.active::before,
+.tabs.tabs-preset-3 [role="tab"][aria-selected="true"]::before,
+.tabs.tabs-preset-3 .tabs__item.active::before,
+.tabs.tabs-preset-3 a.active::before,
+.tabs.tabs-preset-3 button.active::before {
+  content: "";
+  position: absolute;
+  left: -2px; top: -1px; bottom: -1px;
+  width: 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--p3-accent-start), var(--p3-accent-end));
+}
+
+/* Доступность: фокус-обводка */
+.bb-tabs.tabs-preset-3 .tab:focus-visible,
+.bb-tabs.tabs-preset-3 [role="tab"]:focus-visible,
+.bb-tabs.tabs-preset-3 .tabs__item:focus-visible,
+.bb-tabs.tabs-preset-3 a:focus-visible,
+.bb-tabs.tabs-preset-3 button:focus-visible,
+.tabs.tabs-preset-3 .tab:focus-visible,
+.tabs.tabs-preset-3 [role="tab"]:focus-visible,
+.tabs.tabs-preset-3 .tabs__item:focus-visible,
+.tabs.tabs-preset-3 a:focus-visible,
+.tabs.tabs-preset-3 button:focus-visible {
+  outline: 2px solid var(--p3-accent-start);
+  outline-offset: -2px;
+}
+
+/* ── ПРАВАЯ КОЛОНКА: ПАНЕЛИ КОНТЕНТА ───────────────────────── */
+.bb-tab-panes.panes-preset-3,
+.tabcontent.panes-preset-3 {
+  /* Геометрия/цвета карточек */
+  --pane-gap-left: 18px;                /* отступ от левой колонки */
+  --pane-text: #e6edf3;                 /* текст карточек */
+  --pane-bg:   linear-gradient(180deg,#0f1428 0%,#0b1020 100%);
+  --pane-border: rgba(148,163,184,.16); /* рамка карточек */
+  --pane-radius: 16px;
+  --pane-pad-x: 20px;
+  --pane-pad-y: 16px;
+  --pane-shadow: 0 12px 36px rgba(2,6,23,.45);
+
+  display: inline-block;
+  vertical-align: top;
+  width: calc(100% - var(--p3-w));
+  padding-left: var(--pane-gap-left);
+  color: var(--pane-text);
+  box-sizing: border-box;
+}
+
+/* Панели (по умолчанию скрыты) */
+.bb-tab-panes.panes-preset-3 .pane,
+.bb-tab-panes.panes-preset-3 [role="tabpanel"],
+.bb-tab-panes.panes-preset-3 .tabs__pane,
+.tabcontent.panes-preset-3 .pane,
+.tabcontent.panes-preset-3 [role="tabpanel"],
+.tabcontent.panes-preset-3 .tabs__pane {
+  display: none;
+  background: var(--pane-bg);
+  border: 1px solid var(--pane-border);
+  border-radius: var(--pane-radius);
+  padding: var(--pane-pad-y) var(--pane-pad-x);
+  box-shadow: var(--pane-shadow);
+  box-sizing: border-box;
+}
+
+/* Показываем активную */
+.bb-tab-panes.panes-preset-3 .pane.active,
+.bb-tab-panes.panes-preset-3 .pane.is-active,
+.bb-tab-panes.panes-preset-3 [role="tabpanel"][aria-hidden="false"],
+.bb-tab-panes.panes-preset-3 .tabs__pane.active,
+.bb-tab-panes.panes-preset-3 .tabs__pane.is-active,
+.tabcontent.panes-preset-3 .pane.active,
+.tabcontent.panes-preset-3 .pane.is-active,
+.tabcontent.panes-preset-3 [role="tabpanel"][aria-hidden="false"],
+.tabcontent.panes-preset-3 .tabs__pane.active,
+.tabcontent.panes-preset-3 .tabs__pane.is-active {
+  display: block;
+}
+
+/* Заголовки/ссылки в карточке (контент поста) */
+.bb-tab-panes.panes-preset-3 h1,
+.bb-tab-panes.panes-preset-3 h2,
+.bb-tab-panes.panes-preset-3 h3,
+.tabcontent.panes-preset-3 h1,
+.tabcontent.panes-preset-3 h2,
+.tabcontent.panes-preset-3 h3 {
+  margin: 0.2em 0 0.5em;
+  color: #f8fafc;
+}
+.bb-tab-panes.panes-preset-3 a,
+.tabcontent.panes-preset-3 a { color: #7dd3fc; text-decoration: underline; }
+.bb-tab-panes.panes-preset-3 a:hover,
+.tabcontent.panes-preset-3 a:hover { color: #a78bfa; }
+
+/* ── АДАПТИВ: почти горизонтальные на узких экранах ───────── */
+@media (max-width: 640px) {
+  .bb-tabs.tabs-preset-3,
+  .tabs.tabs-preset-3 {
+    width: 100%;
+    border-right: none;
+    padding: 10px 8px;
+  }
+  .bb-tab-panes.panes-preset-3,
+  .tabcontent.panes-preset-3 {
+    width: 100%;
+    padding-left: 0;
+    margin-top: 10px;
+  }
+  /* вкладки в линию */
+  .bb-tabs.tabs-preset-3 .tab,
+  .bb-tabs.tabs-preset-3 [role="tab"],
+  .bb-tabs.tabs-preset-3 .tabs__item,
+  .bb-tabs.tabs-preset-3 a,
+  .bb-tabs.tabs-preset-3 button,
+  .tabs.tabs-preset-3 .tab,
+  .tabs.tabs-preset-3 [role="tab"],
+  .tabs.tabs-preset-3 .tabs__item,
+  .tabs.tabs-preset-3 a,
+  .tabs.tabs-preset-3 button {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    border-left-width: 0;
+  }
+  .bb-tabs.tabs-preset-3 .tab.active::before,
+  .bb-tabs.tabs-preset-3 [role="tab"][aria-selected="true"]::before,
+  .bb-tabs.tabs-preset-3 .tabs__item.active::before,
+  .bb-tabs.tabs-preset-3 a.active::before,
+  .bb-tabs.tabs-preset-3 button.active::before,
+  .tabs.tabs-preset-3 .tab.active::before,
+  .tabs.tabs-preset-3 [role="tab"][aria-selected="true"]::before,
+  .tabs.tabs-preset-3 .tabs__item.active::before,
+  .tabs.tabs-preset-3 a.active::before,
+  .tabs.tabs-preset-3 button.active::before {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto; bottom: -3px;
+    width: 60%;
+    height: 4px;              /* индикатор превращаем в нижнюю чёрточку */
+    border-radius: 999px;
+  }
+}
