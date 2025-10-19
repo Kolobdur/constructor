@@ -1,0 +1,177 @@
+/* === Horizontal Tabs — PRESET 4 (Clean / Accent) ===
+   Targets: .bb-tabs.tabs-preset-4  +  .bb-tab-panes.panes-preset-4
+*/
+
+/* ── ВЕРХНЯЯ ПАНЕЛЬ ВКЛАДОК ─────────────────────────── */
+.bb-tabs.tabs-preset-4{
+  /* Геометрия и компоновка */
+  --p4-underline-h: 3px;
+  --p4-bar-pad: 8px;
+  --p4-bar-gap: 6px;
+
+  /* Цвета/фон */
+  --p4-text: #1f2328;
+  --p4-muted: #6b7280;
+  --p4-bar-bg: rgba(255,255,255,.7);
+  --p4-border: rgba(2,6,23,.12);
+  --p4-hover: rgba(2,132,199,.10);
+  --p4-active: rgba(2,132,199,.14);
+
+  /* Акцент индикатора */
+  --p4-accent-start: #0ea5e9;
+  --p4-accent-end:   #22c55e;
+
+  /* Тени/стекло */
+  --p4-shadow: 0 8px 24px rgba(2,6,23,.08);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--p4-text);
+  box-sizing: border-box;
+
+  background: rgba(169, 169, 169,.9);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+
+  border: 1px solid var(--p4-border);
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: var(--p4-shadow);
+  margin: 0;
+
+  /* Горизонтальная прокрутка, если вкладок много */
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+
+  /* мягкие края при скролле */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+
+  /* компактные скроллбары */
+  scrollbar-width: thin;
+}
+.bb-tabs.tabs-preset-4::-webkit-scrollbar{ height:8px; }
+.bb-tabs.tabs-preset-4::-webkit-scrollbar-thumb{
+  background: var(--p4-border);
+  border-radius: 999px;
+}
+
+/* Список вкладок */
+.bb-tabs.tabs-preset-4 .bb-tabs-nav{
+  display: inline-flex;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.bb-tabs.tabs-preset-4  .bb-tabs-nav li {
+  flex-grow: 1;
+  margin: 0;
+}
+
+/* Ссылка вкладки */
+.bb-tabs.tabs-preset-4 .bb-tabs-nav a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  user-select: none;
+  box-sizing: border-box;
+  position: relative;
+  transition:
+    background .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    box-shadow .18s ease,
+    transform .12s ease;
+}
+
+/* Hover */
+.bb-tabs.tabs-preset-4 .bb-tabs-nav a:hover{
+  background: var(--p4-hover);
+  border-color: var(--p4-border);
+}
+
+/* Активная вкладка (класс на <li>) */
+.bb-tabs.tabs-preset-4 .bb-tabs-nav li.is-active a{
+  background: var(--p4-active);
+  border-color: var(--p4-border);
+  color: #0b1220;
+  font-weight: 600;
+}
+.bb-tabs.tabs-preset-4 .bb-tabs-nav li.is-active a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--p4-accent-start), var(--p4-accent-end));
+  width: 100%;
+}
+
+/* Доступность */
+.bb-tabs.tabs-preset-4 .bb-tabs-nav a:focus-visible{
+  outline: 2px solid var(--p4-accent-start);
+  outline-offset: 2px;
+}
+
+/* ── ПАНЕЛИ КОНТЕНТА ───────────────────────────────── */
+.bb-tab-panes.panes-preset-4{
+  --pane-text: #0f172a;
+  --pane-bg:   #ffffff;
+  --pane-border: rgba(2,6,23,.12);
+  --pane-radius: 16px;
+  --pane-pad-x: 20px;
+  --pane-pad-y: 16px;
+  --pane-shadow: 0 10px 30px rgba(2,6,23,.08);
+
+  display: block;
+  width: 100%;
+  color: var(--pane-text);
+  box-sizing: border-box;
+}
+
+/* Панель (видимая/скрытая управляется inline style или классом .is-active) */
+.bb-tab-panes.panes-preset-4 .bb-tab-pane{
+  background: var(--pane-bg);
+  border: 1px solid var(--pane-border);
+  border-radius: var(--pane-radius);
+  padding: var(--pane-pad-y) var(--pane-pad-x);
+  box-shadow: var(--pane-shadow);
+  box-sizing: border-box;
+  margin-top: 12px;
+}
+.bb-tab-panes.panes-preset-4 .bb-tab-pane.is-active{ display:block; }
+
+/* Ссылки внутри контента */
+.bb-tab-panes.panes-preset-4 a{ text-decoration: underline; }
+
+/* ── ТЁМНАЯ ТЕМА ───────────────────────────────────── */
+@media (prefers-color-scheme: dark){
+  .bb-tabs.tabs-preset-4{
+    --p4-text:#e6eaf0;
+    --p4-bar-bg: rgba(17,24,39,.55);
+    --p4-border: rgba(226,232,240,.14);
+    --p4-hover: rgba(125,211,252,.12);
+    --p4-active: rgba(125,211,252,.18);
+    --p4-shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  .bb-tab-panes.panes-preset-4{
+    --pane-text:#e6eaf0;
+    --pane-bg:#111827;
+    --pane-border: rgba(226,232,240,.14);
+    --pane-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+}
